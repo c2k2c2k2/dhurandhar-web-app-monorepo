@@ -1,0 +1,16 @@
+{
+  "name": "dhurandhar-monorepo",
+  "private": true,
+  "packageManager": "pnpm@10.28.2",
+  "scripts": {
+    "dev:shared": "pnpm --filter @repo/shared dev",
+    "dev:frontend": "pnpm --filter frontend dev",
+    "dev:backend": "pnpm --filter backend start:dev",
+    "dev": "pnpm -r --parallel --filter @repo/shared --filter frontend --filter backend dev",
+    "build:shared": "pnpm --filter @repo/shared build",
+    "build": "pnpm -r --if-present build",
+    "lint": "pnpm -r --if-present lint",
+    "test": "pnpm -r --if-present test",
+    "postinstall": "pnpm --filter @repo/shared build"
+  }
+}
